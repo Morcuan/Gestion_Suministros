@@ -29,7 +29,7 @@ from analisis_contrato.lista_contratos_precios import (
 from analisis_factura.lista_con_his_factura import ListaConHisFactura
 from contratos.lista_contratos import ListaContratos
 from contratos.nuevo_contrato import NuevoContrato
-from estilo import PALETAS, aplicar_estilo_boton, aplicar_estilo_panel_lateral
+from estilo import aplicar_estilo_boton, aplicar_estilo_panel_lateral
 from facturas.lista_contratos_factura import ListaContratosFactura
 from facturas.recalculo_test import recalcular_facturas_test
 from utilidades import db_init
@@ -48,7 +48,7 @@ class MainWindow(QMainWindow):
         self.conn = conn
         self.id_contrato_test = None
 
-        self.setWindowTitle("Gestion_suministros 2.0")
+        self.setWindowTitle("Gestion_suministros 2.2")
         self.resize(1160, 950)
 
         # ---------------------------------------------------------
@@ -113,16 +113,6 @@ class MainWindow(QMainWindow):
                 "🏠 Inicio",
                 [
                     (
-                        "🏡 Pantalla de inicio",
-                        lambda: self.cargar_modulo(self.crear_pantalla_inicio(), None),
-                    ),
-                    (
-                        "🎨 Paleta de colores",
-                        lambda: self.cargar_modulo(
-                            self.crear_pantalla_paleta(), "Paleta de colores"
-                        ),
-                    ),
-                    (
                         "ℹ️ Acerca de...",
                         lambda: self.cargar_modulo(
                             self.crear_pantalla_acerca(), "Acerca de..."
@@ -140,6 +130,13 @@ class MainWindow(QMainWindow):
                     ("➕ Nuevo contrato", lambda: self.abrir_nuevo_contrato()),
                     ("✏️ Modificación", self.abrir_modificacion_contratos),
                     ("❌ Anular/Rehabilitar", lambda: self.abrir_anulacion_contrato()),
+                    (
+                        "🔎 Histórico de contratos",
+                        lambda: self.cargar_modulo(
+                            ListaContratosHistorico(parent=self, conn=self.conn),
+                            "Histórico de contratos",
+                        ),
+                    ),
                 ],
             )
         )
@@ -164,10 +161,24 @@ class MainWindow(QMainWindow):
                         ),
                     ),
                     (
+                        "♻️ Recalcular facturas",
+                        lambda: self.cargar_modulo(
+                            ModuloRecalculo(parent=self),
+                            "Recalcular facturas pendientes",
+                        ),
+                    ),
+                    (
                         "‼️ Anular factura",
                         lambda: self.cargar_modulo(
                             ListaContratosFactura(parent=self, modo="anular"),
                             "Anular factura",
+                        ),
+                    ),
+                    (
+                        "🔎 Histórico de facturas",
+                        lambda: self.cargar_modulo(
+                            ListaConHisFactura(parent=self),
+                            "Histórico de facturas",
                         ),
                     ),
                 ],
@@ -179,15 +190,8 @@ class MainWindow(QMainWindow):
         # ---------------------------------------------------------
         layout.addWidget(
             self.crear_seccion_acordeon(
-                "📊 Análisis → Contratos",
+                "📊 Análisis",
                 [
-                    (
-                        "🔎 Histórico de contratos",
-                        lambda: self.cargar_modulo(
-                            ListaContratosHistorico(parent=self, conn=self.conn),
-                            "Histórico de contratos",
-                        ),
-                    ),
                     (
                         "📈 Ev. histórica de precios",
                         self.abrir_historico_precios,
@@ -195,24 +199,6 @@ class MainWindow(QMainWindow):
                     (
                         "📊 Gráfico de consumos",  # <-- Nueva opción añadida aquí
                         self.abrir_grafico_consumos,
-                    ),
-                ],
-            )
-        )
-
-        # ---------------------------------------------------------
-        # ANÁLISIS → FACTURAS
-        # ---------------------------------------------------------
-        layout.addWidget(
-            self.crear_seccion_acordeon(
-                "💡 Análisis → Facturas",
-                [
-                    (
-                        "🔎 Histórico de facturas",
-                        lambda: self.cargar_modulo(
-                            ListaConHisFactura(parent=self),
-                            "Histórico de facturas",
-                        ),
                     ),
                 ],
             )
@@ -270,28 +256,21 @@ class MainWindow(QMainWindow):
                 "🛠️ Utilidades",
                 [
                     (
-                        "♻️ Recalcular facturas",
-                        lambda: self.cargar_modulo(
-                            ModuloRecalculo(parent=self),
-                            "Recalcular facturas pendientes",
-                        ),
-                    ),
-                    (
-                        "📅 Estadísticas mensuales",
+                        "📅 Est. consumo en factura",
                         lambda: self.cargar_modulo(
                             ConsultaEstadisticasMensuales(
                                 parent=self, conn=self.conn, cursor=self.cursor
                             ),
-                            "Estadísticas mensuales",
+                            "Est. consumo en factura",
                         ),
                     ),
                     (
-                        "➕ Capturar estadísticas",
+                        "➕ Capturar est. en factura",
                         lambda: self.cargar_modulo(
                             CapturaEstadisticasMensuales(
                                 parent=self, conn=self.conn, cursor=self.cursor
                             ),
-                            "Captura estadísticas mensuales",
+                            "Captura est. en factura",
                         ),
                     ),
                 ],
@@ -362,26 +341,12 @@ class MainWindow(QMainWindow):
         layout.addStretch()
         return w
 
-    def crear_pantalla_paleta(self):
-        w = QWidget()
-        layout = QVBoxLayout(w)
-        layout.addWidget(QLabel("Selecciona una paleta de colores"))
-
-        for nombre, paleta in PALETAS.items():
-            btn = QPushButton(nombre)
-            aplicar_estilo_boton(btn)
-            btn.clicked.connect(lambda _, p=paleta: self.aplicar_paleta(p))
-            layout.addWidget(btn)
-
-        layout.addStretch()
-        return w
-
     def crear_pantalla_acerca(self):
         w = QWidget()
         layout = QVBoxLayout(w)
         lbl = QLabel(
-            "<b>Gestion_suministros 2.0</b><br>"
-            "Proyecto iniciado: <b>enero 2025</b><br>"
+            "<b>Gestion_suministros 2.2</b><br>"
+            "Proyecto iniciado: <b>agosto 2025</b><br>"
             "Programador: <b>Antonio Morales</b><br><br>"
             "Aplicación para la gestión modular de contratos, facturas y comparativas."
         )
