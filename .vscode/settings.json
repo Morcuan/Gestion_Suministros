@@ -1,14 +1,25 @@
 {
     // ============================
-    //   PYTHON / INTERPRETADOR
+    //   PYTHON / INTERPRETER
     // ============================
     "python.defaultInterpreterPath": "/home/antoniom/Entornos/gestion_suministros/bin/python",
+    "python.terminal.activateEnvironment": true,
+
+    // ============================
+    //   CONFIGURACIÓN ESPECÍFICA DE PYTHON
+    // ============================
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit",
+            "source.organizeImports.ruff": "explicit"
+        }
+    },
 
     // ============================
     //   FORMATEO (BLACK)
     // ============================
-    "editor.defaultFormatter": "ms-python.black-formatter",
-    "editor.formatOnSave": true,
     "black-formatter.args": ["--line-length=88"],
 
     // ============================
@@ -18,19 +29,34 @@
     "ruff.lint.enable": true,
     "ruff.lint.select": ["E", "F", "W", "I"],
     "ruff.lint.ignore": ["E501"],
-    "ruff.organizeImports": true,
+    "ruff.lineLength": 88,
 
     // ============================
-    //   PYLANCE (MODO SUAVE)
+    //   PYLANCE (ANÁLISIS Y TIPOS)
     // ============================
     "python.analysis.typeCheckingMode": "basic",
     "python.analysis.autoImportCompletions": true,
     "python.analysis.useLibraryCodeForTypes": true,
 
     // ============================
-    //   EDITOR
+    //   AUTODOCSTRING & JUPYTER
     // ============================
-    "editor.fontSize": 14,
+    "autoDocstring.docstringFormat": "google",
+    "autoDocstring.startOnNewLine": true,
+    "jupyter.askForKernelRestart": false,
+
+    // ============================
+    //   ERROR LENS (SIN RUIDO)
+    // ============================
+    "errorLens.enabledDiagnosticLevels": ["error", "warning"],
+    "errorLens.delay": 500,
+
+    // ============================
+    //   EDITOR GENERAL
+    // ============================
+    "editor.fontFamily": "Cascadia Code",
+    "editor.fontSize": 16,
+    "editor.fontLigatures": false,
     "editor.minimap.enabled": false,
     "editor.renderWhitespace": "boundary",
     "editor.tabSize": 4,
@@ -38,7 +64,7 @@
     "editor.guides.bracketPairs": true,
     "editor.inlineSuggest.enabled": true,
     "editor.formatOnPaste": true,
-    "editor.formatOnType": true,
+    "editor.formatOnType": false,
 
     // ============================
     //   ARCHIVOS
@@ -49,12 +75,16 @@
     // ============================
     //   TERMINAL
     // ============================
-    "terminal.integrated.fontSize": 14,
+    "terminal.integrated.fontFamily": "Cascadia Code",
+    "terminal.integrated.fontSize": 15,
+    "terminal.integrated.fontLigatures.enabled": true,
 
     // ============================
-    //   ICONOS / UI
+    //   ICONOS / UI / EXPLORADOR
     // ============================
-    "workbench.iconTheme": "vs-seti",
+    "workbench.iconTheme": "material-icon-theme",
+    "explorer.compactFolders": false,
+    "explorer.confirmDelete": false,
 
     // ============================
     //   GIT / GITLENS
@@ -63,11 +93,5 @@
     "git.confirmSync": false,
     "gitlens.hovers.currentLine.over": "line",
     "gitlens.currentLine.enabled": true,
-    "gitlens.codeLens.enabled": false,
-
-    // ============================
-    //   EXPLORADOR
-    // ============================
-    "explorer.compactFolders": false,
-    "explorer.confirmDelete": false
+    "gitlens.codeLens.enabled": false
 }

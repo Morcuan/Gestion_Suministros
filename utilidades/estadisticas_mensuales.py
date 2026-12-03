@@ -6,6 +6,7 @@
 # ------------------------------------------------#
 
 import calendar  # Para calcular el último día del mes de forma exacta
+
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QComboBox,
@@ -214,11 +215,21 @@ class CapturaEstadisticasMensuales(QWidget):
         # AUTOMATIZACIÓN DEL FLUJO (Saltos de foco automáticos)
         # ---------------------------------------------------------
         self.cmb_mes.currentIndexChanged.connect(lambda: self.txt_anio.setFocus())
-        self.txt_anio.editingFinished.connect(lambda: self.txt_produccion.setFocus() if self.txt_anio.text() else None)
-        self.txt_produccion.editingFinished.connect(lambda: self.txt_consumo.setFocus() if self.txt_produccion.text() else None)
-        self.txt_consumo.editingFinished.connect(lambda: self.txt_excedentes.setFocus() if self.txt_consumo.text() else None)
-        self.txt_excedentes.editingFinished.connect(lambda: self.txt_comprado.setFocus() if self.txt_excedentes.text() else None)
-        self.txt_comprado.editingFinished.connect(lambda: self.cmb_fuente.setFocus() if self.txt_comprado.text() else None)
+        self.txt_anio.editingFinished.connect(
+            lambda: self.txt_produccion.setFocus() if self.txt_anio.text() else None
+        )
+        self.txt_produccion.editingFinished.connect(
+            lambda: self.txt_consumo.setFocus() if self.txt_produccion.text() else None
+        )
+        self.txt_consumo.editingFinished.connect(
+            lambda: self.txt_excedentes.setFocus() if self.txt_consumo.text() else None
+        )
+        self.txt_excedentes.editingFinished.connect(
+            lambda: self.txt_comprado.setFocus() if self.txt_excedentes.text() else None
+        )
+        self.txt_comprado.editingFinished.connect(
+            lambda: self.cmb_fuente.setFocus() if self.txt_comprado.text() else None
+        )
 
     def get_main_window(self):
         w = self
