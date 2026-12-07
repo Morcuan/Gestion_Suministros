@@ -33,10 +33,6 @@ from estilo import aplicar_estilo_boton, aplicar_estilo_panel_lateral
 from facturas.lista_contratos_factura import ListaContratosFactura
 from facturas.recalculo_test import recalcular_facturas_test
 from utilidades import db_init
-from utilidades.estadisticas_mensuales import (
-    CapturaEstadisticasMensuales,
-    ConsultaEstadisticasMensuales,
-)
 from utilidades.modulo_recalculo import ModuloRecalculo
 from utilidades.reset_entorno_test import reset_entorno_test
 
@@ -129,7 +125,7 @@ class MainWindow(QMainWindow):
                 [
                     ("➕ Nuevo contrato", lambda: self.abrir_nuevo_contrato()),
                     ("✏️ Modificación", self.abrir_modificacion_contratos),
-                    ("❌ Anular/Rehabilitar", lambda: self.abrir_anulacion_contrato()),
+                    ("❌ Anular contrato", lambda: self.abrir_anulacion_contrato()),
                     (
                         "🔎 Histórico de contratos",
                         lambda: self.cargar_modulo(
@@ -207,32 +203,32 @@ class MainWindow(QMainWindow):
         # ---------------------------------------------------------
         # COMPARATIVAS (TÍTULO VISUAL)
         # ---------------------------------------------------------
-        lbl_comp = QLabel("📈 Comparativas")
-        lbl_comp.setStyleSheet("font-size: 16px; font-weight: bold; margin-top: 10px;")
-        layout.addWidget(lbl_comp)
+        # lbl_comp = QLabel("📈 Comparativas")
+        # lbl_comp.setStyleSheet("font-size: 16px; font-weight: bold; margin-top: 10px;")
+        # layout.addWidget(lbl_comp)
 
         # ---------------------------------------------------------
         # 📊 COMPARATIVA INTERNA (ACORDEÓN)
         # ---------------------------------------------------------
-        layout.addWidget(
-            self.crear_seccion_acordeon(
-                "📊 Comparativa interna",
-                [
-                    (
-                        "▶ Comparativa interna",
-                        self.ejecutar_comparativa_interna,
-                    ),
-                    (
-                        "🖨 Comparativa interna",
-                        self.imprimir_comparativa_interna,
-                    ),
-                    (
-                        "📄 Exportar a PDF",
-                        self.exportar_pdf_comparativa_interna,
-                    ),
-                ],
-            )
-        )
+        # layout.addWidget(
+        # self.crear_seccion_acordeon(
+        # "📊 Comparativa interna",
+        # [
+        # (
+        # "▶ Comparativa interna",
+        # self.ejecutar_comparativa_interna,
+        # ),
+        # (
+        # "🖨 Comparativa interna",
+        # self.imprimir_comparativa_interna,
+        # ),
+        # (
+        # "📄 Exportar a PDF",
+        # self.exportar_pdf_comparativa_interna,
+        # ),
+        # ],
+        # )
+        # )
 
         # ---------------------------------------------------------
         # 📦 OFERTA EXTERNA (ACORDEÓN)
@@ -251,31 +247,31 @@ class MainWindow(QMainWindow):
         )
 
         # Utilidades
-        layout.addWidget(
-            self.crear_seccion_acordeon(
-                "🛠️ Utilidades",
-                [
-                    (
-                        "📅 Est. consumo en factura",
-                        lambda: self.cargar_modulo(
-                            ConsultaEstadisticasMensuales(
-                                parent=self, conn=self.conn, cursor=self.cursor
-                            ),
-                            "Est. consumo en factura",
-                        ),
-                    ),
-                    (
-                        "➕ Capturar est. en factura",
-                        lambda: self.cargar_modulo(
-                            CapturaEstadisticasMensuales(
-                                parent=self, conn=self.conn, cursor=self.cursor
-                            ),
-                            "Captura est. en factura",
-                        ),
-                    ),
-                ],
-            )
-        )
+        # layout.addWidget(
+        #    self.crear_seccion_acordeon(
+        #        "🛠️ Utilidades",
+        #        [
+        #            (
+        #                "📅 Est. consumo en factura",
+        #                lambda: self.cargar_modulo(
+        #                    ConsultaEstadisticasMensuales(
+        #                        parent=self, conn=self.conn, cursor=self.cursor
+        #                    ),
+        #                    "Est. consumo en factura",
+        #                ),
+        #            ),
+        #            (
+        #                "➕ Capturar est. en factura",
+        #                lambda: self.cargar_modulo(
+        #                    CapturaEstadisticasMensuales(
+        #                        parent=self, conn=self.conn, cursor=self.cursor
+        #                    ),
+        #                    "Captura est. en factura",
+        #                ),
+        #            ),
+        #        ],
+        #    )
+        # )
 
         # Sistema
         layout.addWidget(
