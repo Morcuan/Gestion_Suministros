@@ -44,7 +44,7 @@ class MainWindow(QMainWindow):
         self.conn = conn
         self.id_contrato_test = None
 
-        self.setWindowTitle("Gestion_suministros 2.2")
+        self.setWindowTitle("Gestion_suministros 2.3")
         self.resize(1160, 950)
 
         # ---------------------------------------------------------
@@ -63,8 +63,8 @@ class MainWindow(QMainWindow):
 
         scroll_lateral = QScrollArea()
         scroll_lateral.setWidgetResizable(True)
-        scroll_lateral.setFrameShape(QScrollArea.NoFrame)
-        scroll_lateral.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        scroll_lateral.setFrameShape(QScrollArea.NoFrame)  # type: ignore
+        scroll_lateral.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)  # type: ignore
         scroll_lateral.setWidget(panel_lateral_widget)
         scroll_lateral.setFixedWidth(260)
 
@@ -83,7 +83,7 @@ class MainWindow(QMainWindow):
         self.encabezado_modulo.setStyleSheet("font-size: 18px; font-weight: bold;")
         self.encabezado_modulo.hide()
         self.zona_contenido_layout.addWidget(
-            self.encabezado_modulo, alignment=Qt.AlignHCenter
+            self.encabezado_modulo, alignment=Qt.AlignHCenter  # type: ignore
         )
 
         layout_principal.addWidget(self.zona_contenido)
@@ -237,11 +237,11 @@ class MainWindow(QMainWindow):
             self.crear_seccion_acordeon(
                 "📦 Oferta externa",
                 [
-                    ("🧹 Reset entorno TEST", self.abrir_reset_entorno_test),
-                    ("➕ Nvo. contrato test", self.abrir_nuevo_contrato_test),
-                    ("📥 Fact. reales a test", self.abrir_clonador_facturas_test),
-                    ("🔄 Recalcular facturas test", self.abrir_recalculo_test),
-                    ("📊 Comp. real vs simulada", self.abrir_comparativa_ofertas),
+                    ("🧹 1.Reset entorno TEST", self.abrir_reset_entorno_test),
+                    ("➕ 2.Nvo. contrato test", self.abrir_nuevo_contrato_test),
+                    ("📥 3.Fact. reales a test", self.abrir_clonador_facturas_test),
+                    ("🔄 4.Recalcular facturas test", self.abrir_recalculo_test),
+                    ("📊 5.Comp. real vs simulada", self.abrir_comparativa_ofertas),
                 ],
             )
         )
@@ -276,7 +276,7 @@ class MainWindow(QMainWindow):
         # Sistema
         layout.addWidget(
             self.crear_seccion_acordeon(
-                "🛠️ Sistema",
+                "🛠️ Utilidades",
                 [("🧱 Inicializar BD", self.opcion_inicializar_bd)],
             )
         )
@@ -341,7 +341,7 @@ class MainWindow(QMainWindow):
         w = QWidget()
         layout = QVBoxLayout(w)
         lbl = QLabel(
-            "<b>Gestion_suministros 2.2</b><br>"
+            "<b>Gestion_suministros 2.3 ©</b><br>"
             "Proyecto iniciado: <b>agosto 2025</b><br>"
             "Programador: <b>Antonio Morales</b><br><br>"
             "Aplicación para la gestión modular de contratos, facturas y comparativas."
@@ -357,7 +357,7 @@ class MainWindow(QMainWindow):
     def cargar_modulo(self, widget, titulo):
         for i in reversed(range(self.zona_contenido_layout.count())):
             item = self.zona_contenido_layout.itemAt(i)
-            w = item.widget()
+            w = item.widget()  # type: ignore
             if w is not None and w is not self.encabezado_modulo:
                 self.zona_contenido_layout.removeWidget(w)
                 w.deleteLater()
@@ -370,7 +370,7 @@ class MainWindow(QMainWindow):
 
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QScrollArea.NoFrame)
+        scroll.setFrameShape(QScrollArea.NoFrame)  # type: ignore
 
         contenedor = QWidget()
         layout = QVBoxLayout(contenedor)
@@ -462,7 +462,7 @@ class MainWindow(QMainWindow):
 
             lbl = QLabel(resultado_html)
             lbl.setWordWrap(True)
-            lbl.setTextFormat(Qt.RichText)
+            lbl.setTextFormat(Qt.RichText)  # type: ignore
             lbl.setStyleSheet("""
                 font-size: 19px;
                 padding: 16px;
@@ -481,7 +481,7 @@ class MainWindow(QMainWindow):
             btn_cerrar.setFixedWidth(120)
             btn_cerrar.clicked.connect(self.volver_inicio)
 
-            layout.addWidget(btn_cerrar, alignment=Qt.AlignRight)
+            layout.addWidget(btn_cerrar, alignment=Qt.AlignRight)  # type: ignore
             layout.addStretch()
 
             self.cargar_modulo(w, "Resultado comparativa interna")
@@ -494,7 +494,7 @@ class MainWindow(QMainWindow):
     def imprimir_comparativa_interna(self):
         html = generar_html_comparativa_interna(self.conn)
 
-        printer = QPrinter(QPrinter.HighResolution)
+        printer = QPrinter(QPrinter.HighResolution)  # type: ignore
         dialog = QPrintDialog(printer, self)
 
         if dialog.exec():
@@ -515,8 +515,8 @@ class MainWindow(QMainWindow):
         if not ruta:
             return
 
-        printer = QPrinter(QPrinter.HighResolution)
-        printer.setOutputFormat(QPrinter.PdfFormat)
+        printer = QPrinter(QPrinter.HighResolution)  # type: ignore
+        printer.setOutputFormat(QPrinter.PdfFormat)  # type: ignore
         printer.setOutputFileName(ruta)
 
         doc = QTextDocument()
@@ -631,16 +631,16 @@ class MainWindow(QMainWindow):
 
         msg = QMessageBox(self)
         msg.setWindowTitle("Inicializar Base de Datos")
-        msg.setIcon(QMessageBox.Warning)
+        msg.setIcon(QMessageBox.Warning)  # type: ignore
         msg.setText(
             "Esta operación creará o actualizará la estructura de la base de datos.\n"
             "Debe usarse solo en instalaciones nuevas o bajo supervisión.\n\n"
             "¿Deseas continuar?"
         )
-        msg.setStandardButtons(QMessageBox.Yes | QMessageBox.No)
+        msg.setStandardButtons(QMessageBox.Yes | QMessageBox.No)  # type: ignore
         respuesta = msg.exec()
 
-        if respuesta == QMessageBox.Yes:
+        if respuesta == QMessageBox.Yes:  # type: ignore
 
             # ---------------------------------------------------------
             # 1. Solicitar saldo inicial al usuario
@@ -663,7 +663,7 @@ class MainWindow(QMainWindow):
             # ---------------------------------------------------------
             ok_msg = QMessageBox(self)
             ok_msg.setWindowTitle("BD Inicializada")
-            ok_msg.setIcon(QMessageBox.Information)
+            ok_msg.setIcon(QMessageBox.Information)  # type: ignore
             ok_msg.setText("La base de datos ha sido inicializada correctamente.")
             ok_msg.exec()
 
