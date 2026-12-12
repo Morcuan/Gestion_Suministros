@@ -2,9 +2,8 @@
     // ============================
     //   PYTHON / INTERPRETER
     // ============================
-    "python.defaultInterpreterPath": "/home/antoniom/Entornos/gestion_suministros/bin/python",
+    "python.defaultInterpreterPath": "/home/antonio/Entornos/venv_general/bin/python",
     "python.terminal.activateEnvironment": true,
-
     // ============================
     //   CONFIGURACIÓN ESPECÍFICA DE PYTHON
     // ============================
@@ -16,41 +15,47 @@
             "source.organizeImports.ruff": "explicit"
         }
     },
-
     // ============================
     //   FORMATEO (BLACK)
     // ============================
-    "black-formatter.args": ["--line-length=88"],
-
+    "black-formatter.args": [
+        "--line-length=88"
+    ],
     // ============================
     //   RUFF (LINTER + IMPORTS)
     // ============================
     "ruff.enable": true,
     "ruff.lint.enable": true,
-    "ruff.lint.select": ["E", "F", "W", "I"],
-    "ruff.lint.ignore": ["E501"],
+    "ruff.lint.select": [
+        "E",
+        "F",
+        "W",
+        "I"
+    ],
+    "ruff.lint.ignore": [
+        "E501"
+    ],
     "ruff.lineLength": 88,
-
     // ============================
     //   PYLANCE (ANÁLISIS Y TIPOS)
     // ============================
     "python.analysis.typeCheckingMode": "basic",
     "python.analysis.autoImportCompletions": true,
     "python.analysis.useLibraryCodeForTypes": true,
-
     // ============================
     //   AUTODOCSTRING & JUPYTER
     // ============================
     "autoDocstring.docstringFormat": "google",
     "autoDocstring.startOnNewLine": true,
     "jupyter.askForKernelRestart": false,
-
     // ============================
     //   ERROR LENS (SIN RUIDO)
     // ============================
-    "errorLens.enabledDiagnosticLevels": ["error", "warning"],
+    "errorLens.enabledDiagnosticLevels": [
+        "error",
+        "warning"
+    ],
     "errorLens.delay": 500,
-
     // ============================
     //   EDITOR GENERAL
     // ============================
@@ -65,27 +70,23 @@
     "editor.inlineSuggest.enabled": true,
     "editor.formatOnPaste": true,
     "editor.formatOnType": false,
-
     // ============================
     //   ARCHIVOS
     // ============================
     "files.trimTrailingWhitespace": true,
     "files.insertFinalNewline": true,
-
     // ============================
     //   TERMINAL
     // ============================
     "terminal.integrated.fontFamily": "Cascadia Code",
     "terminal.integrated.fontSize": 15,
     "terminal.integrated.fontLigatures.enabled": true,
-
     // ============================
     //   ICONOS / UI / EXPLORADOR
     // ============================
     "workbench.iconTheme": "material-icon-theme",
     "explorer.compactFolders": false,
     "explorer.confirmDelete": false,
-
     // ============================
     //   GIT / GITLENS
     // ============================

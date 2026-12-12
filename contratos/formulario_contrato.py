@@ -5,7 +5,7 @@
 # Fecha: 2026-02-10 (versión corregida 2026-05-03)             #
 # -------------------------------------------------------------#
 
-from PySide6.QtCore import QRect, Qt
+from PySide6.QtCore import QRect, Qt, QTimer
 from PySide6.QtWidgets import (
     QFormLayout,
     QGroupBox,
@@ -432,67 +432,115 @@ class FormularioContrato(QWidget):
             pass
 
     # ---------------------------------------------------------
-    # AUTOCOMPLETADO DE COMPAÑÍAS
+    # AUTOCOMPLETADO DE COMPAÑÍAS (PySide6)
     # ---------------------------------------------------------
+    def _configurar_autocompletado_compania(self):
+        """Llama a esto una vez al inicializar el formulario."""
+        self._sin_coincidencias_compania = False
+
+        # Evita que el popup robe el foco al QLineEdit al escribir
+        self.popup_sugerencias.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+
+        self._timer_compania = QTimer(self)
+        self._timer_compania.setSingleShot(True)
+        self._timer_compania.setInterval(90)
+        self._timer_compania.timeout.connect(self._ejecutar_busqueda_compania)
+
+        self.popup_sugerencias.setStyleSheet("""
+                    QListWidget {
+                        background: white;
+                        border: 1px solid #888;
+                        outline: none;
+                        font-size: 15px;
+                    }
+                    QListWidget::item {
+                        padding: 4px;
+                    }
+                    QListWidget::item:selected {
+                        background-color: #3874f2;
+                        color: white;
+                    }
+                """)
+
     def _buscar_compania(self, texto):
+        """Conecta aquí txt_compania.textChanged o txt_compania.textEdited."""
         if not hasattr(self, "conn") or self.conn is None:
             return
 
-        texto = texto.strip().upper()
-        if not texto:
+        if not hasattr(self, "_timer_compania"):
+            self._configurar_autocompletado_compania()
+
+        if not texto.strip():
+            self._timer_compania.stop()
+            self.popup_sugerencias.hide()
+            self._actualizar_estado_campo(sin_coincidencia=False)
+            return
+
+        self._timer_compania.start()
+
+    def _ejecutar_busqueda_compania(self):
+        texto = self.txt_compania.text().strip()
+        if not texto or not hasattr(self, "conn") or self.conn is None:
             self.popup_sugerencias.hide()
             return
 
         cursor = self.conn.cursor()
+        patron_contiene = f"%{texto}%"
+        patron_empieza = f"{texto}%"
+
         cursor.execute(
             """
-            SELECT nombre FROM companias
-            WHERE nombre LIKE ?
-            ORDER BY nombre
-            """,
-            (f"%{texto}%",),
+                SELECT nombre FROM companias
+                WHERE nombre LIKE ? COLLATE NOCASE
+                ORDER BY
+                    CASE WHEN nombre LIKE ? COLLATE NOCASE THEN 0 ELSE 1 END,
+                    nombre COLLATE NOCASE
+                LIMIT 30
+                """,
+            (patron_contiene, patron_empieza),
         )
 
         resultados = [fila[0] for fila in cursor.fetchall()]
 
-        if len(resultados) == 0:
-            self.txt_compania.setStyleSheet("color: red;")
+        if not resultados:
+            self._actualizar_estado_campo(sin_coincidencia=True)
             self.popup_sugerencias.hide()
             return
 
-        self.txt_compania.setStyleSheet("color: black;")
+        self._actualizar_estado_campo(sin_coincidencia=False)
         self._mostrar_sugerencias(resultados)
 
+    def _actualizar_estado_campo(self, sin_coincidencia: bool):
+        if getattr(self, "_sin_coincidencias_compania", None) == sin_coincidencia:
+            return
+        self._sin_coincidencias_compania = sin_coincidencia
+        self.txt_compania.setStyleSheet(
+            "color: red;" if sin_coincidencia else "color: black;"
+        )
+
     def _mostrar_sugerencias(self, lista):
-        self.popup_sugerencias.clear()
-
-        for nombre in lista:
-            item = QListWidgetItem(nombre)
-            self.popup_sugerencias.addItem(item)
-
-        self.popup_sugerencias.setStyleSheet("""
-            QListWidget {
-                background: white;
-                border: 1px solid #888;
-                outline: none;
-                font-size: 15px;
-            }
-            QListWidget::item {
-                padding: 4px;
-            }
-            QListWidget::item:selected {
-                background-color: #3874f2;
-                color: white;
-            }
-        """)
+        self.popup_sugerencias.setUpdatesEnabled(False)
+        try:
+            self.popup_sugerencias.clear()
+            for nombre in lista:
+                self.popup_sugerencias.addItem(QListWidgetItem(nombre))
+        finally:
+            self.popup_sugerencias.setUpdatesEnabled(True)
 
         rect = self.txt_compania.rect()
         pos = self.txt_compania.mapToGlobal(rect.bottomLeft())
-        self.popup_sugerencias.setGeometry(QRect(pos.x(), pos.y(), rect.width(), 140))
+        alto = min(140, max(32, len(lista) * 28 + 6))
+        self.popup_sugerencias.setGeometry(QRect(pos.x(), pos.y(), rect.width(), alto))
         self.popup_sugerencias.show()
 
     def _seleccionar_sugerencia(self, item):
-        self.txt_compania.setText(item.text())
+        self.txt_compania.blockSignals(True)
+        try:
+            self.txt_compania.setText(item.text())
+        finally:
+            self.txt_compania.blockSignals(False)
+
+        self._actualizar_estado_campo(sin_coincidencia=False)
         self.popup_sugerencias.hide()
 
     # ---------------------------------------------------------
