@@ -4,10 +4,11 @@
 #              (Punta, Llano, Valle, Excedentes)
 # -----------------------------------------------------------------
 
-import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
+import numpy as np
 import pandas as pd
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
+from matplotlib.figure import Figure
 from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
@@ -54,6 +55,7 @@ class WidgetGraficoConsumos(QWidget):
         self.conn = conn
         self.contrato = contrato_seleccionado
         self.fig = None
+        self.canvas = None
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(10, 10, 10, 10)
@@ -64,7 +66,6 @@ class WidgetGraficoConsumos(QWidget):
         df_datos = self.cargar_datos_vista()
 
         if df_datos.empty:
-
             layout.addWidget(
                 QLabel("No existen registros de consumos para este contrato.")
             )
@@ -78,41 +79,26 @@ class WidgetGraficoConsumos(QWidget):
 
             layout_boton.addWidget(btn_salir)
             layout.addLayout(layout_boton)
-
             return
-
-        # -------------------------------------------------------------
-        # Crear figura de Matplotlib
-        # -------------------------------------------------------------
-        self.fig, self.ax = plt.subplots(figsize=(10, 6), constrained_layout=True)
 
         # -------------------------------------------------------------
         # Ordenación cronológica correcta (mes-año)
         # -------------------------------------------------------------
         if "mes_año" in df_datos.columns:
-
+            df_datos = df_datos.copy()
             df_datos["_fecha_temp"] = pd.to_datetime(
                 df_datos["mes_año"], format="%m-%Y", errors="coerce"
             )
+            df_datos = df_datos.sort_values(by="_fecha_temp").drop(
+                columns=["_fecha_temp"]
+            )
+            etiquetas_x = df_datos["mes_año"].astype(str).tolist()
+        else:
+            etiquetas_x = [str(i) for i in range(len(df_datos))]
 
-            df_datos = df_datos.sort_values(by="_fecha_temp")
-
-            df_datos = df_datos.drop(columns=["_fecha_temp"])
-
-            df_datos = df_datos.set_index("mes_año")
-
-        columnas_consumo = [
-            "Punta",
-            "Llano",
-            "Valle",
-            "Excedentes",
-        ]
-
+        columnas_consumo = ["Punta", "Llano", "Valle", "Excedentes"]
         cols_disponibles = [c for c in columnas_consumo if c in df_datos.columns]
 
-        # -------------------------------------------------------------
-        # Colores
-        # -------------------------------------------------------------
         mapa_colores = {
             "Excedentes": "#2ca02c",  # Verde
             "Punta": "#d62728",  # Rojo
@@ -120,42 +106,52 @@ class WidgetGraficoConsumos(QWidget):
             "Valle": "#1f77b4",  # Azul
         }
 
-        colores_lista = [mapa_colores.get(col, "#333333") for col in cols_disponibles]
+        # -------------------------------------------------------------
+        # Crear figura de Matplotlib sin depender del estado de pyplot
+        # -------------------------------------------------------------
+        self.fig = Figure(figsize=(10, 6), constrained_layout=True)
+        self.ax = self.fig.add_subplot(111)
 
         # -------------------------------------------------------------
-        # Gráfico de barras apiladas
+        # Gráfico de barras apiladas con ax.bar
         # -------------------------------------------------------------
-        df_datos[cols_disponibles].plot(
-            kind="bar",
-            stacked=True,
-            ax=self.ax,
-            edgecolor="black",
-            color=colores_lista,
-        )
+        posiciones_x = np.arange(len(etiquetas_x))
+        base_acumulada = np.zeros(len(etiquetas_x), dtype=float)
+
+        for col in cols_disponibles:
+            valores = (
+                pd.to_numeric(df_datos[col], errors="coerce")
+                .fillna(0.0)
+                .to_numpy(dtype=float)
+            )
+            self.ax.bar(
+                posiciones_x,
+                valores,
+                bottom=base_acumulada,
+                label=col,
+                color=mapa_colores.get(col, "#333333"),
+                edgecolor="black",
+            )
+            base_acumulada += valores
 
         self.ax.set_title(
             f"Consumos y Excedentes Mensuales - Contrato: {self.contrato}",
             fontsize=12,
             fontweight="bold",
         )
+        self.ax.set_xlabel("Mes / Año", fontsize=10)
+        self.ax.set_ylabel("Energía (kWh)", fontsize=10)
 
-        self.ax.set_xlabel(
-            "Mes / Año",
-            fontsize=10,
-        )
+        self.ax.set_xticks(posiciones_x)
+        self.ax.set_xticklabels(etiquetas_x, rotation=45, ha="right")
 
-        self.ax.set_ylabel(
-            "Energía (kWh)",
-            fontsize=10,
-        )
-
-        self.ax.legend(title="Tarifas / Flujos")
+        if cols_disponibles:
+            self.ax.legend(title="Tarifas / Flujos")
 
         # -------------------------------------------------------------
         # Escalas y líneas de referencia
         # -------------------------------------------------------------
         self.ax.yaxis.set_major_locator(ticker.MultipleLocator(50))
-
         self.ax.yaxis.set_minor_locator(ticker.MultipleLocator(10))
 
         self.ax.grid(
@@ -166,7 +162,6 @@ class WidgetGraficoConsumos(QWidget):
             alpha=0.7,
             color="grey",
         )
-
         self.ax.grid(
             True,
             which="minor",
@@ -175,11 +170,6 @@ class WidgetGraficoConsumos(QWidget):
             alpha=0.4,
             color="grey",
         )
-
-        # -------------------------------------------------------------
-        # Rotar etiquetas del eje X
-        # -------------------------------------------------------------
-        plt.setp(self.ax.get_xticklabels(), rotation=45, ha="right")
 
         # -------------------------------------------------------------
         # Incrustar canvas en PySide6
@@ -198,7 +188,6 @@ class WidgetGraficoConsumos(QWidget):
         btn_salir.clicked.connect(self.cerrar_grafico)
 
         layout_boton.addWidget(btn_salir)
-
         layout.addLayout(layout_boton)
 
     # -----------------------------------------------------------------
@@ -206,10 +195,14 @@ class WidgetGraficoConsumos(QWidget):
     # -----------------------------------------------------------------
     def cerrar_grafico(self):
         """Cierra el gráfico y libera recursos."""
-
         try:
             if self.fig is not None:
-                plt.close(self.fig)
+                self.fig.clear()
+                self.fig = None
+            if self.canvas is not None:
+                self.canvas.setParent(None)
+                self.canvas.deleteLater()
+                self.canvas = None
         except Exception:
             pass
 
@@ -221,9 +214,7 @@ class WidgetGraficoConsumos(QWidget):
     # -----------------------------------------------------------------
     def cargar_datos_vista(self):
         """Consulta la vista de la base de datos para el contrato seleccionado."""
-
         try:
-
             query = f"""
                 SELECT
                     mes_año,
@@ -234,13 +225,7 @@ class WidgetGraficoConsumos(QWidget):
                 FROM v_consumos
                 WHERE ncontrato = '{self.contrato}'
             """
-
-            df = pd.read_sql(query, self.conn)
-
-            return df
-
+            return pd.read_sql(query, self.conn)
         except Exception as e:
-
             print(f"Error consultando vista: {e}")
-
             return pd.DataFrame()
