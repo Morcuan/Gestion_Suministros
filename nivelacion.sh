@@ -77,9 +77,7 @@ fi
 
 # 2) Commit si hay algo en staging
 if [ $HAY_CAMBIOS_STAGING -eq 1 ]; then
-    COMMIT_MSG="Nivelaccion manual: Corregido el problema del grafico de consumos.
-    Aplicacion totalmente funcional a falta de correcciones mayores en
-    proxima version.$(date '+%Y-%m-%d %H:%M')"
+    COMMIT_MSG="Nivelaccion manual: Modulo estilo.py movido a utilidades $(date '+%Y-%m-%d %H:%M')"
     echo "💾 Realizando commit: $COMMIT_MSG"
     git commit -m "$COMMIT_MSG" || {
         echo "❌ Error realizando el commit."
