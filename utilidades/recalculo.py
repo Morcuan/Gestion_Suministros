@@ -6,6 +6,7 @@
 # Notas:
 #   - Alineado con el motor oficial facturas.calculo (v2.0.0)
 #   - Sin motor paralelo en utilidades                         #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from facturas.calculo import (

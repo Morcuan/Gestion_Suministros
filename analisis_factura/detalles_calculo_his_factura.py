@@ -3,6 +3,7 @@
 # Descripción: Detalle del cálculo de una factura (histórico)  #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-04                                               #
+# ESTADO: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 import json

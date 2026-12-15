@@ -2,6 +2,7 @@
 # Modulo: grafico_consumos.py
 # Descripción: Módulo gráfico de consumos mensuales
 #              (Punta, Llano, Valle, Excedentes)
+# Estado: DEFINITIVO
 # -----------------------------------------------------------------
 
 import matplotlib.ticker as ticker

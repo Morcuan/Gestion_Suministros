@@ -3,6 +3,7 @@
 # Descripción: Controlador para rectificar y anular facturas   #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-04-01 (alineado motor 2.0.0)                     #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from PySide6.QtWidgets import (

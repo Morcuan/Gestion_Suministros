@@ -3,6 +3,7 @@
 # Descripción: Funciones generales de acceso a BD              #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-02-10                                            #
+# ESTADO: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 """
@@ -10,7 +11,6 @@ Este módulo contiene funciones generales de acceso a la base de datos.
 Todas las funciones reciben la conexión y el cursor desde main.py.
 Ninguna función abre ni cierra la conexión.
 """
-
 
 
 # -------------------------------------------------------------

@@ -6,6 +6,7 @@
 # Fecha: 2026-04-13                                            #
 # Versión: 2.0                                                 #
 # Notas: Usa logger para evitar ruido en terminal              #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 import logging

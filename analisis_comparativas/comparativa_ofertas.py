@@ -3,6 +3,7 @@
 # Descripción: Comparativa real vs simulada (oferta externa)   #
 # Autor: Antonio Morales + Copilot                             #
 # Fecha: 2026-05-04                                            #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 import json

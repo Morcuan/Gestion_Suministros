@@ -1,9 +1,10 @@
 # -------------------------------------------------------------#
-# Módulo: lista_contratos_precios.py
-# Descripción: Selección de contrato para análisis histórico
-#              de precios
-# Autor: Antonio Morales
-# Fecha: 2026-10
+# Módulo: lista_contratos_precios.py                           #
+# Descripción: Selección de contrato para análisis histórico   #
+#              de precios                                      #
+# Autor: Antonio Morales                                       #
+# Fecha: 2026-10                                               #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from PySide6.QtCore import Qt
@@ -43,9 +44,7 @@ class ListaContratosPrecios(QWidget):
             "Seleccione un contrato para analizar su evolución histórica de precios"
         )
 
-        titulo.setStyleSheet(
-            "font-size: 18px; font-weight: bold;"
-        )
+        titulo.setStyleSheet("font-size: 18px; font-weight: bold;")
 
         layout.addWidget(titulo)
 
@@ -66,13 +65,9 @@ class ListaContratosPrecios(QWidget):
             ]
         )
 
-        self.tabla.setSelectionBehavior(
-            QAbstractItemView.SelectRows
-        )
+        self.tabla.setSelectionBehavior(QAbstractItemView.SelectRows)
 
-        self.tabla.setSelectionMode(
-            QAbstractItemView.SingleSelection
-        )
+        self.tabla.setSelectionMode(QAbstractItemView.SingleSelection)
 
         header = self.tabla.horizontalHeader()
         header.setSectionResizeMode(QHeaderView.Stretch)

@@ -1,5 +1,9 @@
 # -------------------------------------------------------------#
 # Módulo: lista_suplementos_historico.py                       #
+# Descripción: Selección de contratos (Histórico)              #
+# Autor: Antonio Morales                                       #
+# Fecha: 2026-03                                               #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from PySide6.QtCore import Qt

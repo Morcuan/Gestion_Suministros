@@ -3,6 +3,7 @@
 # Descripción: Selección de contrato para hist. facturas       #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-03                                               #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from PySide6.QtCore import Qt

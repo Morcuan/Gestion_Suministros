@@ -3,6 +3,7 @@
 # Descripción: Detalle de factura en modo consulta (histórico) #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-04                                               #
+# ESTADO: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from PySide6.QtWidgets import (

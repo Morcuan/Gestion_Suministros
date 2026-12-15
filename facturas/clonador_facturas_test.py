@@ -4,6 +4,7 @@
 #          usando condiciones económicas del contrato TEST     #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-02-14 (revisado y corregido)                     #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from PySide6.QtWidgets import (

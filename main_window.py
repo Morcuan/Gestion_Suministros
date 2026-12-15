@@ -3,6 +3,7 @@
 # Descripción: Ventana principal de la aplicación #
 # Autor: Antonio Morales                          #
 # Fecha: 2026-02-09                               #
+# Estado: DEFINITIVO                              #
 # ------------------------------------------------#
 
 from PySide6.QtCore import Qt
@@ -23,16 +24,14 @@ from PySide6.QtWidgets import (
 
 from analisis_comparativas.informe_interno import generar_html_comparativa_interna
 from analisis_contrato.lista_contratos_historico import ListaContratosHistorico
-from analisis_contrato.lista_contratos_precios import (
-    ListaContratosPrecios,
-)
+from analisis_contrato.lista_contratos_precios import ListaContratosPrecios
 from analisis_factura.lista_con_his_factura import ListaConHisFactura
 from contratos.lista_contratos import ListaContratos
 from contratos.nuevo_contrato import NuevoContrato
-from estilo import aplicar_estilo_boton, aplicar_estilo_panel_lateral
 from facturas.lista_contratos_factura import ListaContratosFactura
 from facturas.recalculo_test import recalcular_facturas_test
 from utilidades import db_init
+from utilidades.estilo import aplicar_estilo_boton, aplicar_estilo_panel_lateral
 from utilidades.modulo_recalculo import ModuloRecalculo
 from utilidades.reset_entorno_test import reset_entorno_test
 
@@ -678,6 +677,6 @@ class MainWindow(QMainWindow):
     # PALETA
     # ---------------------------------------------------------
     def aplicar_paleta(self, paleta):
-        from estilo import generar_stylesheet
+        from utilidades.estilo import generar_stylesheet
 
         self.setStyleSheet(generar_stylesheet(paleta))

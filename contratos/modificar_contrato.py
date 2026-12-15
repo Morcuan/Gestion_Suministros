@@ -1,6 +1,8 @@
 # ---------------------------------------------------------
 # Modulo: modificar_contrato.py
 # Widget contenedor + controlador de modificación
+# Autor: Antonio Morales
+# ESTADO: DEFINITIVO
 # ---------------------------------------------------------
 
 from PySide6.QtWidgets import QVBoxLayout, QWidget

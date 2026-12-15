@@ -3,9 +3,9 @@
 # Descripción: Recalculo completo de facturas_test usando      #
 #              el motor calculo_test.py y escribiendo en       #
 #              factura_calculos_test y saldo_cloud_test.       #
+# Autor: Antonio Morales                                       #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
-
-import json
 
 from facturas.calculo_test import (
     VERSION_MOTOR,
@@ -16,8 +16,6 @@ from facturas.calculo_test import (
     calcular_saldos_pendientes,
     calcular_servicios_para_factura,
     generar_json_calculo,
-    guardar_saldo_cloud,
-    obtener_saldo_cloud,
     registrar_version_motor,
 )
 

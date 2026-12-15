@@ -3,6 +3,7 @@
 # Descripción: Selección de contratos                          #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-03                                               #
+# ESTADO: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from PySide6.QtCore import Qt

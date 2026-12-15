@@ -3,6 +3,7 @@
 # Descripción: Cálculo de facturas de energía #
 # Autor: Antonio Morales                      #
 # Versión motor: ver constante VERSION_MOTOR  #
+# Estado: DEFINITIVO                          #
 # --------------------------------------------#
 
 # ------------------------------------------------------------
@@ -34,13 +35,11 @@ def registrar_version_motor(cursor) -> None:
         return
 
     # Cerrar versión anterior (si la hay)
-    cursor.execute(
-        """
+    cursor.execute("""
         UPDATE version_motor
         SET fecha_fin = DATE('now', '-1 day')
         WHERE fecha_fin IS NULL
-        """
-    )
+        """)
 
     # Insertar nueva versión
     cursor.execute(

@@ -5,6 +5,7 @@
 # Autor: Antonio                                               #
 # Fecha: 2026-05-13                                            #
 # Versión: 2.2 (vista corregida)                               #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 import logging

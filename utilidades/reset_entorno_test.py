@@ -3,6 +3,7 @@
 # Descripción: Limpia y recrea todas las tablas TEST           #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-05                                               #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 

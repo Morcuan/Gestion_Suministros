@@ -3,6 +3,7 @@
 # Descripción: Cálculo de facturas de energía      #
 # Autor: Antonio Morales                           #
 # Versión motor: ver constante VERSION_MOTOR       #
+# Estado: DEFINITIVO                               #
 # -------------------------------------------------#
 
 import json

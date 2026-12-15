@@ -3,6 +3,7 @@
 # Descripción: Vista pura del formulario de contrato           #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-02-10 (versión corregida 2026-05-03)             #
+# ESTADO: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from PySide6.QtCore import QRect, Qt, QTimer

@@ -6,6 +6,7 @@
 # Autor: Antonio (Gestion_Suministros)                         #
 # Fecha: 2026-05-13                                            #
 # Versión: 2.2 (motor oficial + vista test)                    #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 import logging

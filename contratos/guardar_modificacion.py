@@ -3,6 +3,7 @@
 # Descripción: Lógica completa del proceso de modificación     #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-03-24                                            #
+# ESTADO: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from datetime import datetime, timedelta
@@ -10,7 +11,6 @@ from datetime import datetime, timedelta
 from PySide6.QtWidgets import QMessageBox
 
 from utilidades.logica_negocio import (
-    convertir_a_iso,
     validar_fecha,
 )
 from utilidades.utilidades_bd import (

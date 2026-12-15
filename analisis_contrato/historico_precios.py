@@ -1,7 +1,9 @@
-#-------------------------------------------------------------
-# Módulo: historico_precios.py
-# Descripción: Evolución histórica de precios de un contrato
-# -------------------------------------------------------------
+# ------------------------------------------------------------#
+# Módulo: historico_precios.py                               #
+# Descripción: Evolución histórica de precios de un contrato #
+# Autor: Antonio Morales                                     #
+# Estado: DEFINITIVO                                         #
+# -----------------------------------------------------------#
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
@@ -18,9 +20,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-#==========================================================
+# ==========================================================
 # CONSULTAS
-#==========================================================
+# ==========================================================
+
 
 def obtener_suplementos(conn, ncontrato):
     cur = conn.cursor()
@@ -36,9 +39,11 @@ def obtener_suplementos(conn, ncontrato):
     filas = cur.fetchall()
     return [dict(fila) for fila in filas]
 
-#==========================================================
+
+# ==========================================================
 # CALCULOS
-#==========================================================
+# ==========================================================
+
 
 def calcular_evolucion(registros, campo):
     if not registros:
@@ -56,22 +61,25 @@ def calcular_evolucion(registros, campo):
             pct_ant = None
         else:
             dif_sup0 = valor_actual - valor_base
-            pct_sup0 = ((dif_sup0 / valor_base) * 100 if valor_base else 0)
+            pct_sup0 = (dif_sup0 / valor_base) * 100 if valor_base else 0
             dif_ant = valor_actual - valor_anterior
-            pct_ant = ((dif_ant / valor_anterior) * 100 if valor_anterior else 0)
+            pct_ant = (dif_ant / valor_anterior) * 100 if valor_anterior else 0
 
-        resultado.append({
-            "suplemento": fila["suplemento"],
-            "fecha": fila["efec_suple"],
-            "precio": valor_actual,
-            "dif_sup0": dif_sup0,
-            "pct_sup0": pct_sup0,
-            "dif_ant": dif_ant,
-            "pct_ant": pct_ant,
-        })
+        resultado.append(
+            {
+                "suplemento": fila["suplemento"],
+                "fecha": fila["efec_suple"],
+                "precio": valor_actual,
+                "dif_sup0": dif_sup0,
+                "pct_sup0": pct_sup0,
+                "dif_ant": dif_ant,
+                "pct_ant": pct_ant,
+            }
+        )
         valor_anterior = valor_actual
 
     return resultado
+
 
 def calcular_resumen(registros, campo):
     if not registros:
@@ -79,7 +87,7 @@ def calcular_resumen(registros, campo):
     valores = [fila[campo] for fila in registros]
     inicial = valores[0]
     actual = valores[-1]
-    variacion = (((actual - inicial) / inicial) * 100 if inicial else 0)
+    variacion = ((actual - inicial) / inicial) * 100 if inicial else 0
     return {
         "precio_inicial": inicial,
         "precio_actual": actual,
@@ -88,19 +96,23 @@ def calcular_resumen(registros, campo):
         "precio_maximo": max(valores),
     }
 
-#==========================================================
+
+# ==========================================================
 # FORMATEO Y ESTILOS AUXILIARES
-#==========================================================
+# ==========================================================
+
 
 def fmt_num(valor, decimales=6):
     if valor is None:
         return "---"
     return f"{valor:.{decimales}f}"
 
+
 def fmt_pct(valor):
     if valor is None:
         return "---"
     return f"{valor:+.2f} %"
+
 
 def obtener_color_por_valor(valor):
     """
@@ -120,6 +132,7 @@ def obtener_color_por_valor(valor):
         return "color: #C0392B; font-weight: bold;"
     return ""
 
+
 def obtener_qcolor_por_valor(valor):
     """
     Devuelve un QColor para las celdas de QTableWidget de forma equivalente:
@@ -137,9 +150,11 @@ def obtener_qcolor_por_valor(valor):
         return QColor("#C0392B")
     return None
 
-#==========================================================
+
+# ==========================================================
 # CLASE PRINCIPAL
-#==========================================================
+# ==========================================================
+
 
 class HistoricoPrecios(QWidget):
     BLOQUES = [
@@ -222,14 +237,14 @@ class HistoricoPrecios(QWidget):
         estilo_inicial_min = "color: #2980B9; font-weight: bold;"
 
         estilo_final = ""
-        if resumen['precio_actual'] > resumen['precio_inicial']:
+        if resumen["precio_actual"] > resumen["precio_inicial"]:
             estilo_final = "color: #C0392B; font-weight: bold;"
 
         estilo_max = ""
-        if resumen['precio_maximo'] > resumen['precio_minimo']:
+        if resumen["precio_maximo"] > resumen["precio_minimo"]:
             estilo_max = "color: #C0392B; font-weight: bold;"
 
-        estilo_var = obtener_color_por_valor(resumen['variacion_acumulada'])
+        estilo_var = obtener_color_por_valor(resumen["variacion_acumulada"])
 
         texto_resumen = (
             f"<b>Inicial:</b> <span style='{estilo_inicial_min}'>{fmt_num(resumen['precio_inicial'])}</span>&nbsp;&nbsp;|&nbsp;&nbsp; "
@@ -260,7 +275,9 @@ class HistoricoPrecios(QWidget):
 
         tabla = QTableWidget()
         tabla.setColumnCount(7)
-        tabla.setHorizontalHeaderLabels(["SUP", "EFECTO", "PRECIO", "DIF SUP0", "% SUP0", "DIF ANT", "% ANT"])
+        tabla.setHorizontalHeaderLabels(
+            ["SUP", "EFECTO", "PRECIO", "DIF SUP0", "% SUP0", "DIF ANT", "% ANT"]
+        )
 
         header_font = tabla.horizontalHeader().font()
         header_font.setBold(True)
@@ -293,7 +310,7 @@ class HistoricoPrecios(QWidget):
                         color_q = obtener_qcolor_por_valor(pct_val)
                         if color_q:
                             item.setForeground(color_q)
-                            item.setFont(header_font) # Negrita
+                            item.setFont(header_font)  # Negrita
 
                 tabla.setItem(fila, col, item)
 
@@ -308,13 +325,18 @@ class HistoricoPrecios(QWidget):
         self.layout_principal.addLayout(botones)
 
     def imprimir(self):
-        QMessageBox.information(self, "Pendiente", "Función de impresión pendiente de implementar.")
+        QMessageBox.information(
+            self, "Pendiente", "Función de impresión pendiente de implementar."
+        )
 
     def exportar_pdf(self):
-        QMessageBox.information(self, "Pendiente", "Exportación a PDF pendiente de implementar.")
+        QMessageBox.information(
+            self, "Pendiente", "Exportación a PDF pendiente de implementar."
+        )
 
     def salir(self):
         from analisis_contrato.lista_contratos_precios import ListaContratosPrecios
+
         mw = self.window()
         widget = ListaContratosPrecios(parent=mw)
         mw.cargar_modulo(widget, "Evolución histórica de precios")

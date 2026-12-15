@@ -1,4 +1,10 @@
-# formulario_anulacion.py
+# ------------------------------------------------#
+# Modulo: formulario_anulacion.py                 #
+# Descripción: Ventana principal de la aplicación #
+# Autor: Antonio Morales                          #
+# Fecha: 2026-02-09                               #
+# Estado: DEFINITIVO                              #
+# ------------------------------------------------#
 
 from PySide6.QtWidgets import (
     QFormLayout,
@@ -108,8 +114,7 @@ class FormularioAnulacion(QWidget):
         # =========================================================
         # 4. ESTILO GENERAL (idéntico al formulario contrato)
         # =========================================================
-        self.setStyleSheet(
-            """
+        self.setStyleSheet("""
             QLabel {
                 font-size: 16px;
             }
@@ -122,8 +127,7 @@ class FormularioAnulacion(QWidget):
                 font-weight: bold;
                 margin-top: 14px;
             }
-            """
-        )
+            """)
 
         self.entry_fec.setFixedHeight(26)
 

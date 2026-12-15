@@ -1,5 +1,9 @@
 # -------------------------------------------------------------#
 # Módulo: formulario_contrato_historico.py                     #
+# Descripción: Formulario_contrato_historico                   #
+# Autor: Antonio Morales                                       #
+# Fecha: 2026-03                                               #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from PySide6.QtWidgets import (
@@ -40,8 +44,7 @@ class FormularioContratoHistorico(QWidget):
         layout_principal.setContentsMargins(12, 12, 12, 12)
 
         # Estilo global
-        self.setStyleSheet(
-            """
+        self.setStyleSheet("""
             QLabel {
                 font-size: 16px;
             }
@@ -54,8 +57,7 @@ class FormularioContratoHistorico(QWidget):
                 font-weight: bold;
                 margin-top: 14px;
             }
-            """
-        )
+            """)
 
         banner = QLabel("🔍 Consulta histórica — Datos en modo solo lectura")
         banner.setStyleSheet("font-size: 18px; font-weight: bold; color: #004080;")

@@ -5,6 +5,7 @@
 # ------------------------------------------------------------
 # Este módulo recibe la CONEXIÓN completa (conn)
 # y crea su propio cursor interno.
+# Estado: DEFINITIVO
 # ------------------------------------------------------------
 
 TABLAS_A_VACIAR = [

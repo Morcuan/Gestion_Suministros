@@ -1,4 +1,10 @@
-# guardar_anulacion.py
+# ------------------------------------------------#
+# Modulo: guardar anulacion.py                    #
+# Descripción: Ventana principal de la aplicación #
+# Autor: Antonio Morales                          #
+# Fecha: 2026-02-09                               #
+# Estado: DEFINITIVO                              #
+# ------------------------------------------------#
 
 from datetime import date, datetime
 

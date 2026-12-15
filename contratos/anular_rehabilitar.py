@@ -1,4 +1,10 @@
-# anular_rehabilitar.py
+# ------------------------------------------------#
+# Modulo: anular_rehabilitar.py                   #
+# Descripción: Ventana principal de la aplicación #
+# Autor: Antonio Morales                          #
+# Fecha: 2026-02-09                               #
+# Estado: DEFINITIVO                              #
+# ------------------------------------------------#
 
 from PySide6.QtWidgets import QMessageBox, QVBoxLayout, QWidget
 

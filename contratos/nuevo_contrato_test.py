@@ -3,6 +3,7 @@
 # Descripción: Alta de contrato ficticio para comparativas     #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-02-14 (versión corregida 2026-05-02)             #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from PySide6.QtCore import Signal
@@ -17,7 +18,6 @@ from contratos.formulario_contrato import FormularioContrato
 from utilidades.logica_negocio import convertir_a_iso, validar_fecha
 from utilidades.utilidades_bd import (
     insertar_codigo_postal,
-    obtener_companias,
     validar_codigo_postal,
 )
 

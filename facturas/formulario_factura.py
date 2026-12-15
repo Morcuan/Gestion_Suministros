@@ -3,6 +3,7 @@
 # Descripción: Formulario reutilizable para captura de factura #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-02-10                                            #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from PySide6.QtWidgets import (

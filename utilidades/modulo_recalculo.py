@@ -3,6 +3,7 @@
 # Descripción: Interfaz para el recálculo masivo de facturas   #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-04                                               #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from PySide6.QtWidgets import (
@@ -63,14 +64,12 @@ class ModuloRecalculo(QWidget):
         Se ejecuta automáticamente al abrir la ventana.
         """
         cursor = self.conn.cursor()
-        cursor.execute(
-            """
+        cursor.execute("""
             SELECT nfactura, ncontrato, fec_emision
             FROM facturas
             WHERE recalcular = 1
             ORDER BY fec_emision ASC
-        """
-        )
+        """)
         filas = cursor.fetchall()
 
         self.txt_log.clear()

@@ -3,6 +3,7 @@
 # Descripción: Funciones comunes de lógica de negocio (stub)   #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-02-10                                            #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 """

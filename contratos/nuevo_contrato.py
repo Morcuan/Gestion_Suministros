@@ -3,6 +3,7 @@
 # Descripción: Controlador inicial del proceso Nuevo Contrato  #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-02-10                                            #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from PySide6.QtCore import Signal

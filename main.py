@@ -4,6 +4,7 @@
 # Descripción: Punto de entrada de la aplicación    #
 # Autor: Antonio Morales                            #
 # Fecha: 2026-02-09                                 #
+# Estado: DEFINITIVO                                #
 # --------------------------------------------------#
 
 import os

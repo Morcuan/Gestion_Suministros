@@ -3,6 +3,7 @@
 # Descripción: Controlador completo para captura de factura    #
 # Autor: Antonio Morales                                       #
 # Fecha: 2026-02-10 (revisado)                                 #
+# Estado: DEFINITIVO                                           #
 # -------------------------------------------------------------#
 
 from sqlite3 import Connection, Cursor
