@@ -12,7 +12,6 @@ from PySide6.QtPrintSupport import QPrintDialog, QPrinter
 from PySide6.QtWidgets import (
     QFileDialog,
     QHBoxLayout,
-    QInputDialog,
     QLabel,
     QMainWindow,
     QMessageBox,
@@ -43,7 +42,7 @@ class MainWindow(QMainWindow):
         self.conn = conn
         self.id_contrato_test = None
 
-        self.setWindowTitle("Gestion_suministros 2.3")
+        self.setWindowTitle("Gestion_suministros 2.3.1")
         self.resize(1160, 950)
 
         # ---------------------------------------------------------
@@ -340,8 +339,9 @@ class MainWindow(QMainWindow):
         w = QWidget()
         layout = QVBoxLayout(w)
         lbl = QLabel(
-            "<b>Gestion_suministros 2.3 ©</b><br>"
+            "<b>Gestion_suministros 2.3.1 ©</b><br>"
             "Proyecto iniciado: <b>agosto 2025</b><br>"
+            "Ultima compilacion: <b>agosto 2025</b><br>"
             "Programador: <b>Antonio Morales</b><br><br>"
             "Aplicación para la gestión modular de contratos, facturas y comparativas."
         )
@@ -637,34 +637,50 @@ class MainWindow(QMainWindow):
             "¿Deseas continuar?"
         )
         msg.setStandardButtons(QMessageBox.Yes | QMessageBox.No)  # type: ignore
-        respuesta = msg.exec()
+        if msg.exec() != QMessageBox.Yes:  # type: ignore
+            return
 
-        if respuesta == QMessageBox.Yes:  # type: ignore
+        # ---------------------------------------------------------
+        # 1. Solicitar saldo inicial con el mensaje explicativo
+        # ---------------------------------------------------------
+        dialogo = db_init.DialogoSaldoInicial(self)
+        if dialogo.exec() != db_init.DialogoSaldoInicial.Accepted:
+            return  # Usuario canceló
 
-            # ---------------------------------------------------------
-            # 1. Solicitar saldo inicial al usuario
-            # ---------------------------------------------------------
-            saldo, ok = QInputDialog.getDouble(
-                self, "Saldo inicial", "Introduce tu saldo cloud inicial:", decimals=2
-            )
+        saldo = dialogo.saldo()
 
-            if not ok:
-                return  # Usuario canceló
+        # ---------------------------------------------------------
+        # 2. Inicializar BD con el saldo proporcionado + log UI
+        # ---------------------------------------------------------
+        logs: list[str] = []
+        prefijos = {"ok": "✔", "warn": "⚠", "error": "❌", "info": "ℹ"}
 
-            # ---------------------------------------------------------
-            # 2. Inicializar BD con el saldo proporcionado
-            # ---------------------------------------------------------
-            db_init.ejecutar_limpieza(self.conn, saldo)
-            self.conn.commit()
+        def _log_ui(nivel: str, mensaje: str) -> None:
+            logs.append(f"{prefijos.get(nivel, '•')} {mensaje}")
 
-            # ---------------------------------------------------------
-            # 3. Mensaje final
-            # ---------------------------------------------------------
-            ok_msg = QMessageBox(self)
-            ok_msg.setWindowTitle("BD Inicializada")
-            ok_msg.setIcon(QMessageBox.Information)  # type: ignore
-            ok_msg.setText("La base de datos ha sido inicializada correctamente.")
-            ok_msg.exec()
+        try:
+            db_init.ejecutar_limpieza(self.conn, saldo, log_cb=_log_ui)
+        except Exception as e:
+            detalle = "\n".join(logs[-10:])
+            err_msg = QMessageBox(self)
+            err_msg.setWindowTitle("Error en inicialización")
+            err_msg.setIcon(QMessageBox.Critical)  # type: ignore
+            err_msg.setText(f"No se pudo completar la inicialización:\n{e}")
+            if detalle:
+                err_msg.setDetailedText("\n".join(logs))
+            err_msg.exec()
+            return
+
+        # ---------------------------------------------------------
+        # 3. Mensaje final (con detalle del log desplegable)
+        # ---------------------------------------------------------
+        ok_msg = QMessageBox(self)
+        ok_msg.setWindowTitle("BD Inicializada")
+        ok_msg.setIcon(QMessageBox.Information)  # type: ignore
+        ok_msg.setText("La base de datos ha sido inicializada correctamente.")
+        if logs:
+            ok_msg.setDetailedText("\n".join(logs))
+        ok_msg.exec()
 
     # ---------------------------------------------------------
     # ANULACIÓN

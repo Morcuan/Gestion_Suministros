@@ -77,7 +77,8 @@ fi
 
 # 2) Commit si hay algo en staging
 if [ $HAY_CAMBIOS_STAGING -eq 1 ]; then
-    COMMIT_MSG="Nivelaccion manual: Limpieza de modulos, generacion de cabeceras. $(date '+%Y-%m-%d %H:%M')"
+    COMMIT_MSG="Nivelaccion manual: Correccion en db_init.py, correccion en main_window.py para adecuarlo
+    a db_init.py e incluir un mensaje aclaratorio de capturar saldo_cloud inicial. $(date '+%Y-%m-%d %H:%M')"
     echo "💾 Realizando commit: $COMMIT_MSG"
     git commit -m "$COMMIT_MSG" || {
         echo "❌ Error realizando el commit."
