@@ -3,7 +3,7 @@
 # Modulo: nivelacion.sh                        #
 # Descripción: Nivelación completa y segura     #
 # Autor: Antonio Morales                       #
-# Fecha: 2026-03-04                            #
+# Fecha: 2026-12-31                            #
 # ---------------------------------------------#
 
 echo "📁 Nivelando proyecto Gestion_Suministros"
@@ -49,8 +49,8 @@ HAY_CAMBIOS_SIN_ADD=0
 HAY_CAMBIOS_STAGING=0
 HAY_COMMITS_PENDIENTES=0
 
-# Cambios sin añadir
-if ! git diff --quiet; then
+# Cambios sin añadir (incluye archivos nuevos sin seguimiento / untracked)
+if [ -n "$(git status --porcelain)" ]; then
     HAY_CAMBIOS_SIN_ADD=1
 fi
 
@@ -77,8 +77,13 @@ fi
 
 # 2) Commit si hay algo en staging
 if [ $HAY_CAMBIOS_STAGING -eq 1 ]; then
-    COMMIT_MSG="Nivelaccion manual: Correccion en db_init.py, correccion en main_window.py para adecuarlo
-    a db_init.py e incluir un mensaje aclaratorio de capturar saldo_cloud inicial. $(date '+%Y-%m-%d %H:%M')"
+    echo ""
+    read -p "📝 Mensaje del commit (Enter para mensaje automático): " USER_MSG
+    if [ -z "$USER_MSG" ]; then
+        COMMIT_MSG="Nivelación manual $(date '+%Y-%m-%d %H:%M')"
+    else
+        COMMIT_MSG="$USER_MSG ($(date '+%Y-%m-%d %H:%M'))"
+    fi
     echo "💾 Realizando commit: $COMMIT_MSG"
     git commit -m "$COMMIT_MSG" || {
         echo "❌ Error realizando el commit."
